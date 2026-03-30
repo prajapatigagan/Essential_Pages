@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Editorial Momentum | Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface-variant": "#464554",
+              "surface-container-highest": "#e4e1ed",
+              "outline-variant": "#c7c4d7",
+              "on-secondary-fixed-variant": "#6800b4",
+              "primary-container": "#4338ca",
+              "error-container": "#ffdad6",
+              "surface-container-low": "#f6f2fe",
+              "on-tertiary-fixed": "#001f26",
+              "on-surface": "#1b1b23",
+              "primary-fixed": "#e3dfff",
+              "background": "#fcf8ff",
+              "surface-container": "#f0ecf8",
+              "tertiary-fixed-dim": "#4cd7f6",
+              "surface-dim": "#dcd8e4",
+              "on-primary-container": "#c1beff",
+              "error": "#ba1a1a",
+              "secondary": "#831ada",
+              "on-background": "#1b1b23",
+              "surface-tint": "#5148d7",
+              "secondary-fixed-dim": "#ddb8ff",
+              "on-primary-fixed-variant": "#372abf",
+              "inverse-surface": "#302f39",
+              "primary-fixed-dim": "#c3c0ff",
+              "on-tertiary-container": "#4ad5f4",
+              "on-secondary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#004e5c",
+              "on-primary": "#ffffff",
+              "inverse-on-surface": "#f3effb",
+              "surface-bright": "#fcf8ff",
+              "on-secondary-container": "#fffbff",
+              "tertiary-fixed": "#acedff",
+              "tertiary-container": "#005a6a",
+              "secondary-container": "#9e41f5",
+              "on-secondary-fixed": "#2c0051",
+              "tertiary": "#00414d",
+              "primary": "#2a14b4",
+              "inverse-primary": "#c3c0ff",
+              "surface-container-high": "#eae6f3",
+              "outline": "#777586",
+              "secondary-fixed": "#f0dbff",
+              "surface-variant": "#e4e1ed",
+              "surface": "#fcf8ff",
+              "on-tertiary": "#ffffff",
+              "on-error": "#ffffff",
+              "on-primary-fixed": "#100069",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex overflow-hidden">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="hidden md:flex flex-col h-screen p-4 gap-2 bg-slate-50 dark:bg-slate-950 fixed left-0 top-0 h-full w-64 border-r-0 font-['Inter'] font-medium text-sm">
+<div class="px-4 py-6 mb-4">
+<h1 class="text-lg font-bold text-indigo-900 dark:text-indigo-100">Momentum Admin</h1>
+<p class="text-xs text-on-surface-variant/70 uppercase tracking-widest mt-1">Editorial Control</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 rounded-lg shadow-sm font-semibold active:scale-98 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+<span>Services</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="folder_special">folder_special</span>
+<span>Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Pricing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>Profile</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/10 pt-4 space-y-1">
+<button class="w-full mb-4 py-2.5 px-4 bg-primary text-on-primary rounded-xl font-bold tracking-tight hover:bg-secondary-container transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm" data-icon="add_circle">add_circle</span>
+                New Project
+            </button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-64 overflow-y-auto min-h-screen">
+<!-- TopAppBar (Authority: JSON) -->
+<header class="sticky top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-[0_12px_32px_-4px_rgba(42,20,180,0.08)]">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="md:hidden material-symbols-outlined text-primary cursor-pointer" data-icon="menu">menu</span>
+<h2 class="font-['Manrope'] tracking-tight font-extrabold text-xl text-indigo-900 dark:text-white">Dashboard Overview</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container rounded-full px-4 py-1.5 gap-2 border border-outline-variant/10">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none text-xs focus:ring-0 placeholder:text-outline w-48" placeholder="Search analytics..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-indigo-900">Agency Admin</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Prime Tier</p>
+</div>
+<img alt="Agency Admin" class="w-10 h-10 rounded-full object-cover ring-2 ring-indigo-100" data-alt="professional corporate headshot of a middle-aged male executive with a confident expression in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbCuVGkTBEBAZPTowlMBcwhbGp3Gcbktxmrcxdk_rCaD1_NkyLq3SBeUr5wuxVlM62yPOV0DN2VNTwcOmVtZtbcUpVptm0_a1bySnYmAuiVyDGHdz1WLnQgft8Ecy6vYJQRkFohc8smtSF6UQYy3Lvd57ESPWLAywBUiafsxIsenT2UqjKKlcKqXbnsDTPucmv94F5JR6qzml5KqYH3Y5XFy2jG4E5gijlNFCttDOEGQA6yg073qGM50jj5mc5HTXtplMOPeH_YtE"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 max-w-7xl mx-auto space-y-12">
+<!-- Hero Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-[3px] border-on-tertiary-container shadow-[0_12px_32px_-4px_rgba(42,20,180,0.04)] hover:translate-y-[-4px] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary-fixed rounded-lg text-on-tertiary-fixed">
+<span class="material-symbols-outlined" data-icon="design_services">design_services</span>
+</div>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full">+12%</span>
+</div>
+<h3 class="text-on-surface-variant text-sm font-medium uppercase tracking-wider mb-1">Total Services</h3>
+<p class="text-3xl font-extrabold text-indigo-950">24 Active</p>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-[3px] border-primary shadow-[0_12px_32px_-4px_rgba(42,20,180,0.04)] hover:translate-y-[-4px] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary-fixed rounded-lg text-on-primary-fixed">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded-full">+4 this month</span>
+</div>
+<h3 class="text-on-surface-variant text-sm font-medium uppercase tracking-wider mb-1">Total Projects</h3>
+<p class="text-3xl font-extrabold text-indigo-950">142 Delivered</p>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-[3px] border-secondary shadow-[0_12px_32px_-4px_rgba(42,20,180,0.04)] hover:translate-y-[-4px] transition-transform duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-fixed rounded-lg text-on-secondary-fixed">
+<span class="material-symbols-outlined" data-icon="stars">stars</span>
+</div>
+<span class="text-xs font-bold text-purple-600 bg-purple-50 px-2 py-1 rounded-full">Pro Tier</span>
+</div>
+<h3 class="text-on-surface-variant text-sm font-medium uppercase tracking-wider mb-1">Pricing Plans</h3>
+<p class="text-3xl font-extrabold text-indigo-950">3 Active</p>
+</div>
+</section>
+<!-- Quick Actions & Recent Projects Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+<!-- Recent Activity / Projects Table (8 columns) -->
+<div class="lg:col-span-8 space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-2xl font-black text-indigo-950 tracking-tight">Recent Projects</h2>
+<p class="text-on-surface-variant text-sm">Last updated 14 minutes ago</p>
+</div>
+<button class="text-indigo-600 font-bold text-sm hover:underline">View All</button>
+</div>
+<div class="bg-surface-container-low rounded-2xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50">
+<th class="px-6 py-4 text-xs font-black uppercase tracking-widest text-on-surface-variant">Project Name</th>
+<th class="px-6 py-4 text-xs font-black uppercase tracking-widest text-on-surface-variant">Client</th>
+<th class="px-6 py-4 text-xs font-black uppercase tracking-widest text-on-surface-variant">Status</th>
+<th class="px-6 py-4 text-xs font-black uppercase tracking-widest text-on-surface-variant text-right">Revenue</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-white transition-colors cursor-pointer group">
+<td class="px-6 py-5">
+<p class="font-bold text-indigo-900 group-hover:text-primary">Q4 Content Strategy</p>
+<p class="text-xs text-on-surface-variant">Editorial Campaign</p>
+</td>
+<td class="px-6 py-5 text-sm">TechNova Inc.</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-green-100 text-green-700 text-[10px] font-black uppercase rounded-full tracking-tighter">In Progress</span>
+</td>
+<td class="px-6 py-5 text-right font-bold text-indigo-950">$12,400</td>
+</tr>
+<tr class="hover:bg-white transition-colors cursor-pointer group">
+<td class="px-6 py-5">
+<p class="font-bold text-indigo-900 group-hover:text-primary">Brand Re-Kinetic</p>
+<p class="text-xs text-on-surface-variant">Visual Identity</p>
+</td>
+<td class="px-6 py-5 text-sm">Lumina AI</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-[10px] font-black uppercase rounded-full tracking-tighter">Awaiting Feedback</span>
+</td>
+<td class="px-6 py-5 text-right font-bold text-indigo-950">$8,500</td>
+</tr>
+<tr class="hover:bg-white transition-colors cursor-pointer group">
+<td class="px-6 py-5">
+<p class="font-bold text-indigo-900 group-hover:text-primary">Social Blitz 2.0</p>
+<p class="text-xs text-on-surface-variant">Growth Marketing</p>
+</td>
+<td class="px-6 py-5 text-sm">Skyline Realty</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-slate-200 text-slate-700 text-[10px] font-black uppercase rounded-full tracking-tighter">On Hold</span>
+</td>
+<td class="px-6 py-5 text-right font-bold text-indigo-950">$4,200</td>
+</tr>
+<tr class="hover:bg-white transition-colors cursor-pointer group">
+<td class="px-6 py-5">
+<p class="font-bold text-indigo-900 group-hover:text-primary">Annual Impact Report</p>
+<p class="text-xs text-on-surface-variant">Digital Editorial</p>
+</td>
+<td class="px-6 py-5 text-sm">EcoStream</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-green-100 text-green-700 text-[10px] font-black uppercase rounded-full tracking-tighter">Completed</span>
+</td>
+<td class="px-6 py-5 text-right font-bold text-indigo-950">$15,900</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Quick Actions (4 columns) -->
+<div class="lg:col-span-4 space-y-8">
+<div class="bg-primary-container p-8 rounded-3xl text-on-primary relative overflow-hidden shadow-2xl shadow-primary/30">
+<div class="relative z-10">
+<h3 class="text-2xl font-black mb-4 leading-tight">Momentum Accelerators</h3>
+<p class="text-primary-fixed/80 text-sm mb-6">Launch new initiatives instantly using your pre-defined editorial blueprints.</p>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all group backdrop-blur-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="add_box">add_box</span>
+<span class="font-bold text-sm">Add Service</span>
+</div>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all group backdrop-blur-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed" data-icon="create_new_folder">create_new_folder</span>
+<span class="font-bold text-sm">Add Project</span>
+</div>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Abstract Gradient Shape -->
+<div class="absolute -right-12 -bottom-12 w-48 h-48 bg-secondary-container rounded-full blur-3xl opacity-40"></div>
+<div class="absolute -left-12 -top-12 w-32 h-32 bg-tertiary-container rounded-full blur-3xl opacity-20"></div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-3xl border border-outline-variant/20">
+<h4 class="font-black text-indigo-950 uppercase tracking-widest text-[10px] mb-4">Agency Pulse</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<div>
+<p class="text-sm font-bold text-indigo-900">System Performance</p>
+<p class="text-[10px] text-on-surface-variant">99.9% Editorial Uptime</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-indigo-500"></div>
+<div>
+<p class="text-sm font-bold text-indigo-900">Active Retainers</p>
+<p class="text-[10px] text-on-surface-variant">18 Premium Clients</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Banner / Bento Style Feature -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
+<div class="relative group h-64 rounded-3xl overflow-hidden shadow-xl">
+<img alt="Analytics Dashboard View" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="clean, modern workspace with a high-resolution screen displaying complex data visualizations and financial graphs in vibrant blue tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtpWoLz4zNGfrSHdcfpSWkhGicEJculX-oUHAPgVKy1SVx87fwIw1chelimwtCzBLvY53VrGUrehquOwb1LPdXXWRD20zxdd6PO7ENG61poBCLiDOFtIJoWFzGLJuwicq1wIeFZ1By4cWDw-5lXJmyeCba1-yhrx7POG8I3Z3Yc7iwse-BZojLD0-3dgRznoDAVY3SLrhyJsbfnQVFM8_3EevBmq0wWLIeW5m4lG2DZs5gknuVw0Rb7DkB6OFNt6fGRG4aD7Pgrxw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-indigo-950/80 to-transparent flex flex-col justify-end p-8">
+<span class="text-on-tertiary-container font-black text-[10px] tracking-[0.2em] uppercase mb-2">Insight</span>
+<h4 class="text-white text-xl font-bold">Quarterly Revenue is up 34% compared to Q3.</h4>
+</div>
+</div>
+<div class="bg-surface-container p-8 rounded-3xl flex flex-col justify-center">
+<h3 class="text-3xl font-black text-indigo-950 mb-4 tracking-tighter leading-none">The Editorial Edge.</h3>
+<p class="text-on-surface-variant text-sm mb-6 max-w-sm">Our agency thrives on the kinetic energy of curator-driven workflows. Your dashboard is the command center for this movement.</p>
+<div class="flex gap-4">
+<button class="bg-white text-primary px-6 py-2 rounded-xl font-bold text-sm shadow-sm hover:shadow-md transition-shadow">Download Report</button>
+<button class="bg-primary text-white px-6 py-2 rounded-xl font-bold text-sm hover:bg-secondary-container transition-colors">Configure System</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer (Authority: JSON) -->
+<footer class="w-full border-t-0 bg-surface-container-low mt-12">
+<div class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto">
+<div class="mb-6 md:mb-0">
+<h2 class="text-lg font-black text-slate-900 dark:text-white">Editorial Momentum</h2>
+<p class="font-['Inter'] text-[10px] uppercase tracking-[0.3em] text-on-surface-variant mt-2">The Kinetic Curator Agency</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-500 hover:text-indigo-500 hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-500 hover:text-indigo-500 hover:underline transition-all" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-500 hover:text-indigo-500 hover:underline transition-all" href="#">Twitter</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-500 hover:text-indigo-500 hover:underline transition-all" href="#">LinkedIn</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-500 hover:text-indigo-500 hover:underline transition-all" href="#">Contact</a>
+</div>
+<p class="mt-8 md:mt-0 font-['Inter'] text-xs text-slate-400">
+                    © 2024 Editorial Momentum. All rights reserved.
+                </p>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar for Mobile (Authority: JSON/Layout Anchor) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-slate-900 flex justify-around items-center py-3 px-2 border-t border-outline-variant/10 shadow-2xl z-50">
+<a class="flex flex-col items-center gap-1 text-indigo-700" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+<span class="text-[10px]">Services</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="folder_special">folder_special</span>
+<span class="text-[10px]">Projects</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="text-[10px]">Profile</span>
+</a>
+</nav>
+</body></html>

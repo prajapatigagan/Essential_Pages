@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pricing Strategy | Editorial Momentum</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-background": "#1b1b23",
+                "on-tertiary-container": "#4ad5f4",
+                "on-secondary": "#ffffff",
+                "surface-dim": "#dcd8e4",
+                "on-secondary-fixed": "#2c0051",
+                "surface-container-highest": "#e4e1ed",
+                "surface-variant": "#e4e1ed",
+                "surface-container-lowest": "#ffffff",
+                "error-container": "#ffdad6",
+                "on-tertiary": "#ffffff",
+                "inverse-on-surface": "#f3effb",
+                "surface-tint": "#5148d7",
+                "on-tertiary-fixed-variant": "#004e5c",
+                "outline-variant": "#c7c4d7",
+                "outline": "#777586",
+                "surface-container-low": "#f6f2fe",
+                "secondary": "#831ada",
+                "error": "#ba1a1a",
+                "on-secondary-container": "#fffbff",
+                "surface": "#fcf8ff",
+                "on-primary-fixed-variant": "#372abf",
+                "surface-container": "#f0ecf8",
+                "primary-fixed-dim": "#c3c0ff",
+                "inverse-primary": "#c3c0ff",
+                "tertiary-container": "#005a6a",
+                "on-primary": "#ffffff",
+                "on-surface-variant": "#464554",
+                "tertiary-fixed": "#acedff",
+                "on-surface": "#1b1b23",
+                "on-tertiary-fixed": "#001f26",
+                "on-error-container": "#93000a",
+                "secondary-fixed": "#f0dbff",
+                "primary-fixed": "#e3dfff",
+                "surface-bright": "#fcf8ff",
+                "secondary-container": "#9e41f5",
+                "tertiary-fixed-dim": "#4cd7f6",
+                "primary": "#2a14b4",
+                "on-secondary-fixed-variant": "#6800b4",
+                "on-primary-fixed": "#100069",
+                "inverse-surface": "#302f39",
+                "background": "#fcf8ff",
+                "on-error": "#ffffff",
+                "tertiary": "#00414d",
+                "secondary-fixed-dim": "#ddb8ff",
+                "primary-container": "#4338ca",
+                "on-primary-container": "#c1beff",
+                "surface-container-high": "#eae6f3"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- SideNavBar Anchor -->
+<aside class="fixed left-0 top-0 h-full w-[280px] z-50 bg-slate-50 border-r border-slate-200/15 flex flex-col p-6 font-manrope text-sm font-medium">
+<div class="mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-black tracking-tighter text-indigo-800">Momentum Admin</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-400">Marketing Control</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/50 transition-all active:translate-x-1 duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-indigo-700 bg-white rounded-lg shadow-sm border-l-4 border-indigo-600 font-semibold active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Campaigns</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/50 transition-all active:translate-x-1 duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Clients</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/50 transition-all active:translate-x-1 duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/50 transition-all active:translate-x-1 duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span>Team</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200/10 space-y-2">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-indigo-600 transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Anchor -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] z-40 bg-white shadow-[0_12px_32px_-4px_rgba(42,20,180,0.08)] flex justify-between items-center h-16 px-8 font-manrope tracking-tight">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-50 border-none rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary/20 text-sm" placeholder="Search pricing tiers..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary/10">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="professional headshot of a corporate executive in a modern office setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJC6RxL9ZSazpljZtYm2BT6K7PX5TwACcbetGotEU1f6l0QzwEk6MSP2x2dXk0pm2A0tXEfgZpQdLrMqKFbEaV8DQ-alhd4jz51D82sepFu0ZylAy_DBIsrGRJqyEezIIzAGbqudOwx-Gr2dE777QXzudQgtfSH6cjPsSE7jifiwrxhNHuIBupBArRwNBnuThKcSBR8dx8XKYgQxIMi_8X-2OMr-lFi5xQNf8BsXW5_isVDj40QvBc2zmkXWLhiXjRw4LE-JS8D5o"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-24 p-12 bg-surface min-h-screen">
+<!-- Editorial Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+<div class="max-w-2xl">
+<span class="text-secondary font-bold tracking-widest text-xs uppercase mb-2 block">Revenue Optimization</span>
+<h2 class="text-5xl font-extrabold text-on-surface tracking-tight leading-none mb-4">Pricing Strategy</h2>
+<p class="text-on-surface-variant text-lg">Manage your subscription tiers and market positioning. Changes reflect across all customer-facing touchpoints instantly.</p>
+</div>
+<button class="flex items-center gap-2 bg-gradient-to-r from-primary to-primary-container text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:shadow-primary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span>
+                New Campaign
+            </button>
+</div>
+<!-- Pricing Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Basic Tier Card -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-8 border-l-4 border-slate-200 transition-all hover:shadow-[0_20px_40px_-12px_rgba(42,20,180,0.12)] flex flex-col">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-2xl font-bold text-on-surface mb-1">Basic</h3>
+<p class="text-sm text-on-surface-variant">Ideal for individuals</p>
+</div>
+<div class="bg-surface-container p-2 rounded-lg text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">person</span>
+</div>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-black text-on-surface">$29</span>
+<span class="text-on-surface-variant font-medium">/mo</span>
+</div>
+<div class="space-y-4 mb-10 flex-1">
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                        Up to 3 Campaigns
+                    </div>
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                        Basic Analytics
+                    </div>
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                        Email Support
+                    </div>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full py-3 bg-surface-container-highest text-on-surface-variant font-bold rounded-lg hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">edit</span>
+                        Edit Plan
+                    </button>
+<button class="w-full py-3 border-2 border-outline-variant text-on-surface-variant text-xs font-bold uppercase tracking-widest rounded-lg hover:border-secondary hover:text-secondary transition-all">
+                        Mark as Popular
+                    </button>
+</div>
+</div>
+<!-- Standard Tier Card (Most Popular) -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-8 border-l-4 border-secondary shadow-[0_12px_32px_-4px_rgba(131,26,218,0.1)] flex flex-col scale-105 z-10">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-secondary text-white text-[10px] font-black uppercase tracking-[0.2em] px-4 py-1.5 rounded-full shadow-lg">
+                    Most Popular
+                </div>
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-2xl font-bold text-on-surface mb-1">Standard</h3>
+<p class="text-sm text-on-surface-variant">Best for small teams</p>
+</div>
+<div class="bg-secondary-container/10 p-2 rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-black text-on-surface">$79</span>
+<span class="text-on-surface-variant font-medium">/mo</span>
+</div>
+<div class="space-y-4 mb-10 flex-1">
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+                        Unlimited Campaigns
+                    </div>
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+                        Advanced Insights
+                    </div>
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+                        Priority Chat Support
+                    </div>
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+                        Team Collaboration
+                    </div>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-lg shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">edit</span>
+                        Edit Plan
+                    </button>
+<button class="w-full py-3 bg-secondary text-white text-xs font-bold uppercase tracking-widest rounded-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">star</span>
+                        Featured Status
+                    </button>
+</div>
+</div>
+<!-- Premium Tier Card -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-8 border-l-4 border-slate-200 transition-all hover:shadow-[0_20px_40px_-12px_rgba(42,20,180,0.12)] flex flex-col">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-2xl font-bold text-on-surface mb-1">Premium</h3>
+<p class="text-sm text-on-surface-variant">Global enterprise scale</p>
+</div>
+<div class="bg-surface-container p-2 rounded-lg text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">corporate_fare</span>
+</div>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-black text-on-surface">$199</span>
+<span class="text-on-surface-variant font-medium">/mo</span>
+</div>
+<div class="space-y-4 mb-10 flex-1">
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                        White-label Solutions
+                    </div>
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                        Dedicated Account Manager
+                    </div>
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                        Custom API Access
+                    </div>
+<div class="flex items-center gap-3 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                        SLA Guarantees
+                    </div>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full py-3 bg-surface-container-highest text-on-surface-variant font-bold rounded-lg hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">edit</span>
+                        Edit Plan
+                    </button>
+<button class="w-full py-3 border-2 border-outline-variant text-on-surface-variant text-xs font-bold uppercase tracking-widest rounded-lg hover:border-secondary hover:text-secondary transition-all">
+                        Mark as Popular
+                    </button>
+</div>
+</div>
+</div>
+<!-- Strategy Insights Section -->
+<section class="mt-20">
+<h3 class="text-xl font-bold mb-8 flex items-center gap-3">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+                Market Performance &amp; Positioning
+            </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Visual Metric Card 1 -->
+<div class="bg-surface-container-low p-8 rounded-xl flex items-center gap-8 overflow-hidden relative">
+<div class="flex-1 z-10">
+<p class="text-secondary font-bold text-xs uppercase tracking-widest mb-2">Current Trend</p>
+<h4 class="text-2xl font-bold text-on-surface mb-2">Standard Migration</h4>
+<p class="text-on-surface-variant text-sm mb-6">42% of Basic users have upgraded to Standard in the last 30 days following the "Most Popular" badge highlight.</p>
+<div class="flex items-center gap-2 text-primary font-bold">
+<span class="material-symbols-outlined">trending_up</span>
+<span>+12.5% Revenue growth</span>
+</div>
+</div>
+<div class="w-48 h-48 bg-white/50 rounded-full blur-3xl absolute -right-10 -bottom-10"></div>
+<div class="w-32 h-32 relative hidden sm:block">
+<img alt="growth chart" class="w-full h-full object-cover rounded-xl shadow-lg rotate-3" data-alt="clean digital data visualization dashboard showing upward trending growth lines with soft indigo accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLHCHOd62YgO6seE30TNcwpzhfhEqEJuDCkk2j7SAsoBcaBOnzWir3KcclbThA10r_5cBo3nG3cT-wPEG3KMFU6f-9UADA0GDHnwcb-g6YUmSEuXxQU7YgadxoL7d8gq_-NC4Mooc-8APC1gMRXXimOTTRz3wYPOc15L8Bph41OJgJ-iHb9lo23xjbtTaGWHsXXPiCk1fD0u3KtLQgiDuhtTG7OUOcb3STAmbJE7voFyP1LcdGM99fMAH4VX8EoKBA2EbshGJkkfk"/>
+</div>
+</div>
+<!-- Visual Metric Card 2 -->
+<div class="bg-surface-container-low p-8 rounded-xl flex items-center gap-8 overflow-hidden relative">
+<div class="flex-1 z-10">
+<p class="text-on-tertiary-container font-bold text-xs uppercase tracking-widest mb-2">Global Reach</p>
+<h4 class="text-2xl font-bold text-on-surface mb-2">Regional Pricing</h4>
+<p class="text-on-surface-variant text-sm mb-6">Dynamic purchasing power parity is active for 14 regions. High conversion observed in EU-West markets.</p>
+<button class="text-sm font-bold text-primary flex items-center gap-1 hover:underline">
+                            View regional breakdown <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="w-32 h-32 relative hidden sm:block">
+<img alt="world map" class="w-full h-full object-cover rounded-xl shadow-lg -rotate-3" data-alt="minimalist world map outline with subtle glowing connection points on a clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANXwxPuMgC4Okrt6GYITaQ-cVNZjJ-peOvU0Di0PxJ6DtJYQWIOiqXvrCepVV_Cjc2I-SyPbTJ_RGSw4KL4-kVQ3N2ea8lKeb6_tTHKi9tCb1iSdp8Z1i2UjNm4ng8Hys4ogJJ6SqO_ygosyQLNH4btbWgskm_zKoN9svjbH6xTI7nBRcL30EaTTH-7Eje5dchwQDZJXj53i0PYmsioOvvfKLgkWSnopKkyu3pvtd46IWNmmaQSA_JPuBQWYv_ny8C6I3Ljch6SIE"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Global Settings Footer -->
+<footer class="mt-16 p-8 bg-on-surface text-surface rounded-xl flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface/10 flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h5 class="font-bold text-lg leading-tight">Smart Suggestions</h5>
+<p class="text-surface/60 text-sm">Our AI recommends increasing Premium by 5% based on enterprise demand.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 rounded-lg text-sm font-bold border border-surface/20 hover:bg-surface/10 transition-colors">Dismiss</button>
+<button class="px-6 py-2 rounded-lg text-sm font-bold bg-secondary text-white hover:opacity-90 transition-opacity">Analyze Data</button>
+</div>
+</footer>
+</main>
+</body></html>
